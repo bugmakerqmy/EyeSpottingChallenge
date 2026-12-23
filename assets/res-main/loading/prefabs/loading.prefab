@@ -835,7 +835,7 @@
   },
   {
     "__type__": "cc.Node",
-    "_name": "tipNext",
+    "_name": "tipText",
     "_objFlags": 0,
     "__editorExtras__": {},
     "_parent": {
@@ -1340,6 +1340,7 @@
       "__id__": 0
     },
     "fileId": "00Yw+qnMJM65BnpwJTsCWA",
+    "instance": null,
     "targetOverrides": null
   }
 ]
