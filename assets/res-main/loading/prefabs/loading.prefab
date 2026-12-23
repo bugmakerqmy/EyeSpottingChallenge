@@ -32,10 +32,13 @@
       },
       {
         "__id__": 56
+      },
+      {
+        "__id__": 58
       }
     ],
     "_prefab": {
-      "__id__": 58
+      "__id__": 60
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -897,7 +900,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 266.6796875,
+      "width": 240.01171875,
       "height": 50.4
     },
     "_anchorPoint": {
@@ -936,8 +939,8 @@
     "_string": "正在加载中......",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 40,
-    "_fontSize": 40,
+    "_actualFontSize": 36,
+    "_fontSize": 36,
     "_fontFamily": "Arial",
     "_lineHeight": 40,
     "_overflow": 0,
@@ -1330,6 +1333,30 @@
   {
     "__type__": "cc.CompPrefabInfo",
     "fileId": "42RnW0x3ZFNLyUzsbg77pr"
+  },
+  {
+    "__type__": "c32633HOYdGAL7Jfuziw5tI",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 1
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 59
+    },
+    "fillSprite": {
+      "__id__": 25
+    },
+    "tipLabel": {
+      "__id__": 38
+    },
+    "_id": ""
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "912rfiUkxF84l+59pjbTg3"
   },
   {
     "__type__": "cc.PrefabInfo",
