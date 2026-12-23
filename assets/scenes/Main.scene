@@ -22,7 +22,9 @@
     ],
     "_active": true,
     "_components": [],
-    "_prefab": null,
+    "_prefab": {
+      "__id__": 20
+    },
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -52,7 +54,7 @@
     },
     "autoReleaseAssets": false,
     "_globals": {
-      "__id__": 20
+      "__id__": 21
     },
     "_id": "ec8cac21-c718-4e5d-9b81-0e5c8d4df964"
   },
@@ -684,30 +686,38 @@
     "_id": "c5V1EV8IpMtrIvY1OE9t2u"
   },
   {
+    "__type__": "cc.PrefabInfo",
+    "root": null,
+    "asset": null,
+    "fileId": "ec8cac21-c718-4e5d-9b81-0e5c8d4df964",
+    "instance": null,
+    "targetOverrides": null
+  },
+  {
     "__type__": "cc.SceneGlobals",
     "ambient": {
-      "__id__": 21
-    },
-    "shadows": {
       "__id__": 22
     },
-    "_skybox": {
+    "shadows": {
       "__id__": 23
     },
-    "fog": {
+    "_skybox": {
       "__id__": 24
     },
-    "octree": {
+    "fog": {
       "__id__": 25
     },
-    "skin": {
+    "octree": {
       "__id__": 26
     },
-    "lightProbeInfo": {
+    "skin": {
       "__id__": 27
     },
-    "postSettings": {
+    "lightProbeInfo": {
       "__id__": 28
+    },
+    "postSettings": {
+      "__id__": 29
     },
     "bakedWithStationaryMainLight": false,
     "bakedWithHighpLightmap": false
