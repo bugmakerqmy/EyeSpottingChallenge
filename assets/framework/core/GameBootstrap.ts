@@ -1,5 +1,6 @@
 import { _decorator, Component, instantiate, Node, Prefab } from 'cc';
 import { LoadingView } from '../loading/LoadingView';
+import { GameApp } from './GameApp';
 
 const { ccclass, property } = _decorator;
 
@@ -26,13 +27,13 @@ export class GameBootstrap extends Component {
             console.error('[GameBootstrap] 在编辑器中绑定全部引用');
             return;
         }
-        //实例化加载页预制体并挂载到UIRoot节点上
-        const loadingNode = instantiate(this.loadingPrefab);
-        this.uiRoot.addChild(loadingNode);
-        
 
-        const loadingView = loadingNode.getComponent(LoadingView);
-        loadingView?.setProgress(0);
-        loadingView?.setTip('正在加载资源...');
+        GameApp.start({
+            uiRoot: this.uiRoot,
+            pageLayer: this.pageLayer,
+            popupLayer: this.popupLayer,
+            toastLayer: this.toastLayer,
+            loadingPrefab: this.loadingPrefab,
+        });
     }
 }
