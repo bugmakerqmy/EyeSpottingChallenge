@@ -1,6 +1,5 @@
-import { _decorator, Component, instantiate, Node, Prefab, ResolutionPolicy, view } from 'cc';
+import { _decorator, instantiate, Node, Prefab, ResolutionPolicy, view } from 'cc';
 import { LoadingView } from '../loading/LoadingView';
-const { ccclass, property } = _decorator;
 
 export interface GameAppOptions{
     uiRoot: Node;
@@ -28,9 +27,9 @@ export class GameApp{
         loadingNode.setSiblingIndex(9999)//置于顶层
         options.uiRoot.addChild(loadingNode)
 
-        const lodingView = loadingNode.getComponent(LoadingView)
-        lodingView?.setProgress(0)
-        lodingView?.setTip("正在加载资源...")
+        const loadingView = loadingNode.getComponent(LoadingView)
+        loadingView?.setProgress(0)
+        loadingView?.setTip("正在加载资源...")
     }
 
 

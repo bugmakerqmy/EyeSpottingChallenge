@@ -1,5 +1,4 @@
 import { _decorator, Component, instantiate, Node, Prefab } from 'cc';
-import { LoadingView } from '../loading/LoadingView';
 import { GameApp } from './GameApp';
 
 const { ccclass, property } = _decorator;
