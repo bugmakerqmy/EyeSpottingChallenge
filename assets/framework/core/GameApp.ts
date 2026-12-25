@@ -1,4 +1,4 @@
-import {instantiate, Node, Prefab, ResolutionPolicy, view } from 'cc';
+import { instantiate, Node, Prefab, ResolutionPolicy, view } from 'cc';
 import { LoadingView } from '../loading/LoadingView';
 import { BundleManager } from '../managers/BundleManager';
 import { BundleName } from '../constants/UIPath';
@@ -10,7 +10,6 @@ export interface GameAppOptions{
     toastLayer: Node;
     loadingPrefab: Prefab;
 }
-
 
 
 export class GameApp{
@@ -34,17 +33,18 @@ export class GameApp{
         loadingView?.setTip("正在加载资源...")
 
         try {
-            await BundleManager.loadBundle(BundleName.Game, (progress) => {
+            const bundle = await BundleManager.loadBundle(BundleName.Game, (progress) => {
                 loadingView?.setProgress(progress * 0.8);
             });
-
-            
-            loadingView?.setProgress(1);
+            console.log('[GameApp] game bundle loaded', bundle.name);
             loadingView?.setTip('资源加载完成');
+            loadingView?.setProgress(1);
         } catch (error) {
             console.error('[GameApp] load game bundle failed', error);
             loadingView?.setTip('加载失败，请重试');
         }
+
+
     }
 
 
