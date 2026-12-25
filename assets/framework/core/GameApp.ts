@@ -1,4 +1,4 @@
-import { _decorator, instantiate, Node, Prefab, ResolutionPolicy, view } from 'cc';
+import {instantiate, Node, Prefab, ResolutionPolicy, view } from 'cc';
 import { LoadingView } from '../loading/LoadingView';
 
 export interface GameAppOptions{

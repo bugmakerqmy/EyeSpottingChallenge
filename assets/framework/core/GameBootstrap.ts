@@ -1,4 +1,4 @@
-import { _decorator, Component, instantiate, Node, Prefab } from 'cc';
+import { _decorator, Component, Node, Prefab } from 'cc';
 import { GameApp } from './GameApp';
 
 const { ccclass, property } = _decorator;
