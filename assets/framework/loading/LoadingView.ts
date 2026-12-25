@@ -23,9 +23,6 @@ export class LoadingView extends Component{
             this.fillSprite.fillRange = value;
         }
 
-        if (this.tipLabel) {
-            this.tipLabel.string =`加载中 ${Math.floor(value *100)}%`;
-        }
     }
 
     /**
