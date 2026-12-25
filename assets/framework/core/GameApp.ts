@@ -1,5 +1,7 @@
 import {instantiate, Node, Prefab, ResolutionPolicy, view } from 'cc';
 import { LoadingView } from '../loading/LoadingView';
+import { BundleManager } from '../managers/BundleManager';
+import { BundleName } from '../constants/UIPath';
 
 export interface GameAppOptions{
     uiRoot: Node;
@@ -15,7 +17,7 @@ export class GameApp{
     //加一个启动开关，防止重复启动
     private static started = false
 
-    static start(options:GameAppOptions) {
+    static async start(options:GameAppOptions) {
         //看看是否已经启动
         if(this.started){
             return
@@ -30,6 +32,19 @@ export class GameApp{
         const loadingView = loadingNode.getComponent(LoadingView)
         loadingView?.setProgress(0)
         loadingView?.setTip("正在加载资源...")
+
+        try {
+            await BundleManager.loadBundle(BundleName.Game, (progress) => {
+                loadingView?.setProgress(progress * 0.8);
+            });
+
+            
+            loadingView?.setProgress(1);
+            loadingView?.setTip('资源加载完成');
+        } catch (error) {
+            console.error('[GameApp] load game bundle failed', error);
+            loadingView?.setTip('加载失败，请重试');
+        }
     }
 
 
