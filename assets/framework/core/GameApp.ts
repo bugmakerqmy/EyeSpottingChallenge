@@ -1,7 +1,9 @@
 import { instantiate, Node, Prefab, ResolutionPolicy, view } from 'cc';
 import { LoadingView } from '../loading/LoadingView';
 import { BundleManager } from '../managers/BundleManager';
-import { BundleName } from '../constants/UIPath';
+import { BundleName, UIPath } from '../constants/UIPath';
+import { ResourceManager } from '../managers/ResourceManager';
+import { UIManager } from '../managers/UIManager';
 
 export interface GameAppOptions{
     uiRoot: Node;
@@ -37,8 +39,20 @@ export class GameApp{
                 loadingView?.setProgress(progress * 0.8);
             });
             console.log('[GameApp] game bundle loaded', bundle.name);
+            const homePrefab = await ResourceManager.load(
+                BundleName.Game,
+                UIPath.HomeView,
+                Prefab,
+            );
+            console.log('[GameApp] HomeView prefab loaded', homePrefab.name);
             loadingView?.setTip('资源加载完成');
+            
+            UIManager.init(options.pageLayer)
+            loadingView?.setTip('正在进入游戏');
+            
+            await UIManager.openPage(UIPath.HomeView)
             loadingView?.setProgress(1);
+            loadingNode.destroy()
         } catch (error) {
             console.error('[GameApp] load game bundle failed', error);
             loadingView?.setTip('加载失败，请重试');

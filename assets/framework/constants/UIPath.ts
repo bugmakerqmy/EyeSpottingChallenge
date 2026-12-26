@@ -3,3 +3,6 @@ export const BundleName = {
 } as const;
 
 
+export const UIPath={
+    HomeView: 'ui/home/prefabs/HomeView',
+}
