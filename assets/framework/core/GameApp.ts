@@ -2,7 +2,6 @@ import { instantiate, Node, Prefab, ResolutionPolicy, view } from 'cc';
 import { LoadingView } from '../loading/LoadingView';
 import { BundleManager } from '../managers/BundleManager';
 import { BundleName, UIPath } from '../constants/UIPath';
-import { ResourceManager } from '../managers/ResourceManager';
 import { UIManager } from '../managers/UIManager';
 
 export interface GameAppOptions{
