@@ -22,7 +22,8 @@ export class ResourceManager {
             });
         });
     }
-
+    
+    //从缓存中获取，缓存没有命中的话，load加载这个包
     private static async ensureBundle(name: string): Promise<AssetManager.Bundle> {
         const exist = BundleManager.getBundle(name);
         if (exist) {
