@@ -39,15 +39,10 @@ export class GameApp{
                 loadingView?.setProgress(progress * 0.8);
             });
             console.log('[GameApp] game bundle loaded', bundle.name);
-            const homePrefab = await ResourceManager.load(
-                BundleName.Game,
-                UIPath.HomeView,
-                Prefab,
-            );
-            console.log('[GameApp] HomeView prefab loaded', homePrefab.name);
+            
             loadingView?.setTip('资源加载完成');
             
-            UIManager.init(options.pageLayer)
+            UIManager.init(options.pageLayer, options.popupLayer, options.toastLayer);
             loadingView?.setTip('正在进入游戏');
             
             await UIManager.openPage(UIPath.HomeView)
