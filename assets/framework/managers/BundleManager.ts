@@ -6,11 +6,11 @@ export class BundleManager {
 
     static loadBundle(
         name: string,
-        onProgress?: (progress: number) => void,
+
     ): Promise<AssetManager.Bundle> {
         const cached = this.cache.get(name);
         if (cached) {
-            onProgress?.(1);
+           
             return Promise.resolve(cached);
         }
 
@@ -29,7 +29,7 @@ export class BundleManager {
                 }
 
                 this.cache.set(name, bundle);
-                onProgress?.(1);
+   
                 resolve(bundle);
             });
         });
