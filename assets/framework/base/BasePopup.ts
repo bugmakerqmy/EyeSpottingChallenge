@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, tween, Vec3 } from 'cc';
+import { _decorator, Component, Node, Tween, tween, UIOpacity, Vec3 } from 'cc';
 import { UIManager } from '../managers/UIManager';
 
 const { ccclass, property } = _decorator;
@@ -27,7 +27,7 @@ export class BasePopup extends Component {
         if (!panel) {
             return;
         }
-
+        Tween.stopAllByTarget(panel);
         panel.setScale(0.8, 0.8, 1);
         tween(panel)
             .to(0.2, { scale: new Vec3(1, 1, 1) })
@@ -46,7 +46,12 @@ export class BasePopup extends Component {
         if (!panel) {
             return Promise.resolve();
         }
-
+        let opacity = panel.getComponent(UIOpacity);
+        if (!opacity) {
+            opacity = panel.addComponent(UIOpacity);
+        }
+        Tween.stopAllByTarget(panel);
+        Tween.stopAllByTarget(opacity);
         return new Promise((resolve) => {
             tween(panel)
                 .to(0.15, { scale: new Vec3(0.8, 0.8, 1) })
