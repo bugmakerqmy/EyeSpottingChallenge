@@ -23,6 +23,7 @@ export class UIManager {
         this.toastLayer = toastLayer;
     }
 
+
     static async openPage(path: string, data?: unknown): Promise<Node> {
         if (!this.pageLayer) {
             throw new Error('UIManager not init');
@@ -31,8 +32,13 @@ export class UIManager {
         const prefab = await ResourceManager.load(BundleName.Game, path, Prefab);
         const node = instantiate(prefab);
 
+        await this.closeAllPopups();
+
         if (this.currentPage?.isValid) {
+            const oldView = this.currentPage.getComponent(BaseView);
+            oldView?.onClose();
             this.currentPage.destroy();
+            this.currentPage = null;
         }
 
         this.pageLayer.addChild(node);
@@ -145,5 +151,11 @@ export class UIManager {
         });
     }
 
+    //关掉栈里面的所有弹窗
+    static async closeAllPopups() {
+        while (this.popupStack.length > 0) {
+            await this.closePopup(this.popupStack[this.popupStack.length - 1]);
+    }
+}
 
 }

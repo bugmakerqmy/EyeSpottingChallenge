@@ -30,7 +30,7 @@ export class GameApp{
         options.uiRoot.addChild(loadingNode)
 
         const loadingView = loadingNode.getComponent(LoadingView)
-        loadingView?.setProgress(0)
+        loadingView?.setProgress(0.2)
         loadingView?.setTip("正在加载资源...")
 
         try {
@@ -42,6 +42,7 @@ export class GameApp{
             loadingView?.setTip('资源加载完成');
             
             UIManager.init(options.pageLayer, options.popupLayer, options.toastLayer);
+            loadingView?.setProgress(0.8);
             loadingView?.setTip('正在进入游戏');
             
             await UIManager.openPage(UIPath.HomeView)
