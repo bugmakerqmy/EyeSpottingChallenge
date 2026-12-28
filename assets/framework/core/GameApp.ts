@@ -34,9 +34,7 @@ export class GameApp{
         loadingView?.setTip("正在加载资源...")
 
         try {
-            const bundle = await BundleManager.loadBundle(BundleName.Game, (progress) => {
-                loadingView?.setProgress(progress * 0.8);
-            });
+            const bundle = await BundleManager.loadBundle(BundleName.Game);
             console.log('[GameApp] game bundle loaded', bundle.name);
             
             loadingView?.setTip('资源加载完成');
