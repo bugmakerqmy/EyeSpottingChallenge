@@ -1,22 +1,22 @@
-import { _decorator, Button, Component } from 'cc';
-import { UIManager } from 'db://assets/framework/managers/UIManager';
+import { _decorator, Button } from 'cc';
+import { BasePopup } from 'db://assets/framework/base/BasePopup';
 
 const { ccclass, property } = _decorator;
 
 @ccclass('SettingsPopup')
-export class SettingsPopup extends Component {
+export class SettingsPopup extends BasePopup {
     @property(Button)
     btnBack: Button | null = null;
 
-    onLoad() {
+    onOpen() {
         this.btnBack?.node.on(Button.EventType.CLICK, this.onClickBack, this);
     }
 
-    onDestroy() {
+    onClose() {
         this.btnBack?.node?.off(Button.EventType.CLICK, this.onClickBack, this);
     }
 
     private onClickBack() {
-        UIManager.closePopup(this.node);
+        this.closeSelf()
     }
 }
