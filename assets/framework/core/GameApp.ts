@@ -3,6 +3,7 @@ import { LoadingView } from '../loading/LoadingView';
 import { BundleManager } from '../managers/BundleManager';
 import { BundleName, UIPath } from '../constants/UIPath';
 import { UIManager } from '../managers/UIManager';
+import { DataManager } from '../managers/DataManager';
 
 export interface GameAppOptions{
     uiRoot: Node;
@@ -23,6 +24,8 @@ export class GameApp{
             return
         }
         this.started = true
+        //加载localstorage
+        DataManager.init()
         view.setDesignResolutionSize(750,1334,ResolutionPolicy.FIXED_WIDTH)
 
         const loadingNode = instantiate(options.loadingPrefab)
