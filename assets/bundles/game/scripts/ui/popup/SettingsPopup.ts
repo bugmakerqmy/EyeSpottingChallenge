@@ -1,5 +1,6 @@
 import {_decorator, Button, Label, Sprite, SpriteFrame } from 'cc';
 import { BasePopup } from 'db://assets/framework/base/BasePopup';
+import { DataManager } from 'db://assets/framework/managers/DataManager';
 
 const { ccclass, property } = _decorator;
 
@@ -39,8 +40,7 @@ export class SettingsPopup extends BasePopup {
     @property(SpriteFrame)
     bgmOffFrame:SpriteFrame | null=null
 
-    sfxOn = true
-    bgmOn = true
+
 
     onOpen() {
         this.btnBack?.node.on(Button.EventType.CLICK, this.onClickBack, this);
@@ -61,29 +61,29 @@ export class SettingsPopup extends BasePopup {
     }
 
     private onClickSfx() {
-        this.sfxOn = !this.sfxOn;
+        DataManager.setSfx(!DataManager.sfxOn)
         this.refreshLabels();
     }
 
     private onClickBgm() {
-        this.bgmOn = !this.bgmOn;
+        DataManager.setBgm(!DataManager.bgmOn)
         this.refreshLabels();
     }
 
     private refreshLabels() {
         if (this.sfxLabel) {
-            this.sfxLabel.string = this.sfxOn ? '音效 开' : '音效 关';
+            this.sfxLabel.string = DataManager.sfxOn ? '音效 开' : '音效 关';
         }
         if (this.bgmLabel) {
-            this.bgmLabel.string = this.bgmOn ? '音乐 开' : '音乐 关';
+            this.bgmLabel.string =DataManager.bgmOn ? '音乐 开' : '音乐 关';
         }
 
         if(this.sfxIcon){
-            this.sfxIcon.spriteFrame = this.sfxOn?this.sfxOnFrame:this.sfxOffFrame
+            this.sfxIcon.spriteFrame = DataManager.sfxOn?this.sfxOnFrame:this.sfxOffFrame
         }
 
         if(this.bgmIcon){
-            this.bgmIcon.spriteFrame = this.bgmOn?this.bgmOnFrame:this.bgmOffFrame
+            this.bgmIcon.spriteFrame = DataManager.bgmOn?this.bgmOnFrame:this.bgmOffFrame
         }
     }
 }
