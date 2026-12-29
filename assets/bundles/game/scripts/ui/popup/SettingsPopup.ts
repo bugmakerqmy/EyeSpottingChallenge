@@ -1,4 +1,4 @@
-import { __private, _decorator, Button } from 'cc';
+import {_decorator, Button, Label } from 'cc';
 import { BasePopup } from 'db://assets/framework/base/BasePopup';
 
 const { ccclass, property } = _decorator;
@@ -14,10 +14,20 @@ export class SettingsPopup extends BasePopup {
     @property(Button)
     btnBgm: Button | null = null;
 
+    @property(Label)
+    sfxLabel: Label | null = null;
+
+    @property(Label)
+    bgmLabel: Label | null = null;
+
+    sfxOn = true
+    bgmOn = true
+
     onOpen() {
         this.btnBack?.node.on(Button.EventType.CLICK, this.onClickBack, this);
         this.btnSfx?.node.on(Button.EventType.CLICK,this.onClickSfx,this)
         this.btnBgm?.node.on(Button.EventType.CLICK,this.onClickBgm,this)
+        this.refreshLabels()
     }
 
 
@@ -31,11 +41,22 @@ export class SettingsPopup extends BasePopup {
         this.closeSelf()
     }
 
-    private onClickSfx(){
-        console.log('[SettingsPopup] sfx clicked');
+    private onClickSfx() {
+        this.sfxOn = !this.sfxOn;
+        this.refreshLabels();
     }
 
-    private onClickBgm(){
-        console.log('[SettingsPopup] bgm clicked');
+    private onClickBgm() {
+        this.bgmOn = !this.bgmOn;
+        this.refreshLabels();
+    }
+
+    private refreshLabels() {
+        if (this.sfxLabel) {
+            this.sfxLabel.string = this.sfxOn ? '音效 开' : '音效 关';
+        }
+        if (this.bgmLabel) {
+            this.bgmLabel.string = this.bgmOn ? '音乐 开' : '音乐 关';
+        }
     }
 }

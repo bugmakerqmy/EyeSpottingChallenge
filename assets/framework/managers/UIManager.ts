@@ -23,7 +23,7 @@ export class UIManager {
         this.toastLayer = toastLayer;
     }
 
-
+    
     static async openPage(path: string, data?: unknown): Promise<Node> {
         if (!this.pageLayer) {
             throw new Error('UIManager not init');
