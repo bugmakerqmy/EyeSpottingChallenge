@@ -1955,6 +1955,28 @@
     "bgmLabel": {
       "__id__": 49
     },
+    "sfxIcon": {
+      "__id__": 25
+    },
+    "bgmIcon": {
+      "__id__": 43
+    },
+    "sfxOnFrame": {
+      "__uuid__": "d8dc8d3c-0269-48de-86fc-b6e05808c4dc@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "sfxOffFrame": {
+      "__uuid__": "af38554d-efa3-412a-a661-60366ea73b2c@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "bgmOnFrame": {
+      "__uuid__": "3d33460c-1c11-4bb1-a8b6-0df5499f7032@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "bgmOffFrame": {
+      "__uuid__": "8a3acca8-b390-45db-9325-92b2086eef72@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
     "_id": ""
   },
   {

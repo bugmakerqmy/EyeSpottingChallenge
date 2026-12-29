@@ -1,4 +1,4 @@
-import {_decorator, Button, Label } from 'cc';
+import {_decorator, Button, Label, Sprite, SpriteFrame } from 'cc';
 import { BasePopup } from 'db://assets/framework/base/BasePopup';
 
 const { ccclass, property } = _decorator;
@@ -19,6 +19,25 @@ export class SettingsPopup extends BasePopup {
 
     @property(Label)
     bgmLabel: Label | null = null;
+
+
+    @property(Sprite)
+    sfxIcon:Sprite | null =null
+
+    @property(Sprite)
+    bgmIcon:Sprite | null = null
+
+    @property(SpriteFrame)
+    sfxOnFrame:SpriteFrame | null=null
+    
+    @property(SpriteFrame)
+    sfxOffFrame:SpriteFrame | null=null
+
+    @property(SpriteFrame)
+    bgmOnFrame:SpriteFrame | null=null
+
+    @property(SpriteFrame)
+    bgmOffFrame:SpriteFrame | null=null
 
     sfxOn = true
     bgmOn = true
@@ -57,6 +76,14 @@ export class SettingsPopup extends BasePopup {
         }
         if (this.bgmLabel) {
             this.bgmLabel.string = this.bgmOn ? '音乐 开' : '音乐 关';
+        }
+
+        if(this.sfxIcon){
+            this.sfxIcon.spriteFrame = this.sfxOn?this.sfxOnFrame:this.sfxOffFrame
+        }
+
+        if(this.bgmIcon){
+            this.bgmIcon.spriteFrame = this.bgmOn?this.bgmOnFrame:this.bgmOffFrame
         }
     }
 }
