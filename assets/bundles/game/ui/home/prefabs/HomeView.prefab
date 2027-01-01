@@ -2783,6 +2783,9 @@
     "btnSettings": {
       "__id__": 21
     },
+    "btnLevelSelect": {
+      "__id__": 81
+    },
     "_id": ""
   },
   {
