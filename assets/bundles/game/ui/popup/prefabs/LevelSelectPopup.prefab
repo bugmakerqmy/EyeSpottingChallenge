@@ -2015,8 +2015,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 0,
-      "y": 0,
+      "x": -58,
+      "y": 27,
       "z": 0
     },
     "_lrot": {
@@ -2932,6 +2932,13 @@
     },
     "btnBack": {
       "__id__": 26
+    },
+    "levelGrid": {
+      "__id__": 14
+    },
+    "levelItemPrefab": {
+      "__uuid__": "e79e8de7-3671-42b8-9de2-864fdc4e6cb4",
+      "__expectedType__": "cc.Prefab"
     },
     "_id": ""
   },

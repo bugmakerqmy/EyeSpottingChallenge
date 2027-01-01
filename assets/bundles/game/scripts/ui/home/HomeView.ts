@@ -26,12 +26,10 @@ export class HomeView extends BaseView {
     }
 
     private onClickSettings(){
-        console.log('[HomeView] settings clicked');
         UIManager.openPopup(UIPath.SettingsPopup)
     }
 
     private onClickLevelSelect(){
-        console.log('[HomeView] settings clicked');
         UIManager.openPopup(UIPath.LevelSelectPopup)
     }
 }
